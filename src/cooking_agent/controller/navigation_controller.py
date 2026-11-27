@@ -1,21 +1,36 @@
 
 class NavigationController:
 
-    def __init__(self, recipe_manager, state_manager):
+    def __init__(
+        self,
+        recipe_manager,
+        state_manager,
+        instruction_steps=None
+    ):
         self.recipe_manager = recipe_manager
         self.state_manager = state_manager
+
+        # Use translated instructions if provided.
+        self.instruction_steps = (
+            instruction_steps
+            if instruction_steps is not None
+            else recipe_manager.get_all_steps()
+        )
+
+        if len(self.instruction_steps) != self.state_manager.total_steps:
+            raise ValueError(
+                "Instruction count must match the recipe's total steps"
+            )
 
     def start_recipe(self):
         self.state_manager.start()
         return self._get_step_response()
 
     def next_step(self, count=1):
-
         self._validate_count(count)
 
         current = self.state_manager.current_step
 
-        # If already on the last step, finish the recipe.
         if current == self.state_manager.total_steps:
             self.state_manager.complete()
             return {
@@ -24,7 +39,6 @@ class NavigationController:
                 "current_step": current
             }
 
-        # Move forward, without going beyond the final step.
         target = min(
             current + count,
             self.state_manager.total_steps
@@ -34,14 +48,12 @@ class NavigationController:
         return self._get_step_response()
 
     def previous_step(self, count=1):
-
         self._validate_count(count)
 
         current = self.state_manager.current_step
         target = max(1, current - count)
 
         self.state_manager.set_current_step(target)
-
         return self._get_step_response()
 
     def repeat_step(self):
@@ -66,19 +78,18 @@ class NavigationController:
         }
 
     def _get_step_response(self):
-
         current = self.state_manager.current_step
 
         return {
             "step_number": current,
             "total_steps": self.state_manager.total_steps,
-            "instruction": self.recipe_manager.get_step(current),
-            "status": self.state_manager.status
+            "instruction": self.instruction_steps[current - 1],
+            "status": self.state_manager.status,
+            "language": self.state_manager.language
         }
 
     @staticmethod
     def _validate_count(count):
-
         if not isinstance(count, int) or isinstance(count, bool):
             raise TypeError("Step count must be an integer")
 
