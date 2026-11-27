@@ -1,30 +1,34 @@
 
-from cooking_agent.recipe.recipe_manager import RecipeManager
+from cooking_agent.controller.state_manager import RecipeStateManager
 
+state = RecipeStateManager(
+    total_steps=5,
+    language="hi-IN"
+)
 
-recipe = {
-    "name": "Paneer Butter Masala",
-    "language": "hi-IN",
-    "steps": [
-        "प्याज को बारीक काट लें।",
-        "कढ़ाई में तेल गर्म करें।",
-        "टमाटर डालकर पकाएं।",
-        "मसाले डालें।",
-        "पनीर डालकर अच्छी तरह मिलाएं।"
-    ]
-}
+print("Initial State:")
+print(state.get_state())
 
+print("\nStarting Recipe...")
+state.start()
+print(state.get_state())
 
-manager = RecipeManager(recipe)
+print("\nPausing Recipe...")
+state.pause()
+print(state.get_state())
 
-print("Recipe:", manager.get_recipe_name())
+print("\nResuming Recipe...")
+state.resume()
+print(state.get_state())
 
-print("\nTotal Steps:", manager.get_total_steps())
+print("\nMoving to Step 3...")
+state.set_current_step(3)
+print(state.get_state())
 
-print("\nIndividual Step:")
-print(manager.get_step(2))
+print("\nChanging Language to Marathi...")
+state.change_language("mr-IN")
+print(state.get_state())
 
-print("\nAll Steps:")
-
-for i, step in enumerate(manager.get_all_steps(), start=1):
-    print(f"Step {i}: {step}")
+print("\nCompleting Recipe...")
+state.complete()
+print(state.get_state())
