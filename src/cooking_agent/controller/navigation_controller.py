@@ -1,0 +1,86 @@
+
+class NavigationController:
+
+    def __init__(self, recipe_manager, state_manager):
+        self.recipe_manager = recipe_manager
+        self.state_manager = state_manager
+
+    def start_recipe(self):
+        self.state_manager.start()
+        return self._get_step_response()
+
+    def next_step(self, count=1):
+
+        self._validate_count(count)
+
+        current = self.state_manager.current_step
+
+        # If already on the last step, finish the recipe.
+        if current == self.state_manager.total_steps:
+            self.state_manager.complete()
+            return {
+                "message": "Recipe completed!",
+                "status": "completed",
+                "current_step": current
+            }
+
+        # Move forward, without going beyond the final step.
+        target = min(
+            current + count,
+            self.state_manager.total_steps
+        )
+
+        self.state_manager.set_current_step(target)
+        return self._get_step_response()
+
+    def previous_step(self, count=1):
+
+        self._validate_count(count)
+
+        current = self.state_manager.current_step
+        target = max(1, current - count)
+
+        self.state_manager.set_current_step(target)
+
+        return self._get_step_response()
+
+    def repeat_step(self):
+        return self._get_step_response()
+
+    def pause_recipe(self):
+        self.state_manager.pause()
+
+        return {
+            "message": "Recipe paused",
+            "status": self.state_manager.status,
+            "current_step": self.state_manager.current_step
+        }
+
+    def resume_recipe(self):
+        self.state_manager.resume()
+
+        return {
+            "message": "Recipe resumed",
+            "status": self.state_manager.status,
+            "current_step": self.state_manager.current_step
+        }
+
+    def _get_step_response(self):
+
+        current = self.state_manager.current_step
+
+        return {
+            "step_number": current,
+            "total_steps": self.state_manager.total_steps,
+            "instruction": self.recipe_manager.get_step(current),
+            "status": self.state_manager.status
+        }
+
+    @staticmethod
+    def _validate_count(count):
+
+        if not isinstance(count, int) or isinstance(count, bool):
+            raise TypeError("Step count must be an integer")
+
+        if count < 1:
+            raise ValueError("Step count must be positive")

@@ -1,34 +1,61 @@
 
+from cooking_agent.recipe.recipe_manager import RecipeManager
 from cooking_agent.controller.state_manager import RecipeStateManager
+from cooking_agent.controller.navigation_controller import NavigationController
 
-state = RecipeStateManager(
-    total_steps=5,
+
+# Recipe data
+recipe = {
+    "name": "Paneer Butter Masala",
+    "language": "hi-IN",
+    "steps": [
+        "प्याज को बारीक काट लें।",
+        "कढ़ाई में तेल गर्म करें।",
+        "टमाटर डालकर पकाएं।",
+        "मसाले डालें।",
+        "पनीर डालकर अच्छी तरह मिलाएं।"
+    ]
+}
+
+
+# Initialize components
+recipe_manager = RecipeManager(recipe)
+
+state_manager = RecipeStateManager(
+    total_steps=recipe_manager.get_total_steps(),
     language="hi-IN"
 )
 
-print("Initial State:")
-print(state.get_state())
+navigation = NavigationController(
+    recipe_manager,
+    state_manager
+)
 
-print("\nStarting Recipe...")
-state.start()
-print(state.get_state())
 
-print("\nPausing Recipe...")
-state.pause()
-print(state.get_state())
+# Test navigation commands
+print("\n--- START RECIPE ---")
+print(navigation.start_recipe())
 
-print("\nResuming Recipe...")
-state.resume()
-print(state.get_state())
+print("\n--- NEXT STEP ---")
+print(navigation.next_step())
 
-print("\nMoving to Step 3...")
-state.set_current_step(3)
-print(state.get_state())
+print("\n--- NEXT 2 STEPS ---")
+print(navigation.next_step(2))
 
-print("\nChanging Language to Marathi...")
-state.change_language("mr-IN")
-print(state.get_state())
+print("\n--- REPEAT CURRENT STEP ---")
+print(navigation.repeat_step())
 
-print("\nCompleting Recipe...")
-state.complete()
-print(state.get_state())
+print("\n--- PREVIOUS STEP ---")
+print(navigation.previous_step())
+
+print("\n--- PAUSE RECIPE ---")
+print(navigation.pause_recipe())
+
+print("\n--- RESUME RECIPE ---")
+print(navigation.resume_recipe())
+
+print("\n--- MOVE TO FINAL STEP ---")
+print(navigation.next_step(10))
+
+print("\n--- COMPLETE RECIPE ---")
+print(navigation.next_step())
