@@ -41,7 +41,7 @@ class RecipeTranslator:
             source_language_code=source_language,
             target_language_code=target_language,
             model="mayura:v1",
-            mode="modern-colloquial"
+            mode="formal"
         )
 
         return response.translated_text
