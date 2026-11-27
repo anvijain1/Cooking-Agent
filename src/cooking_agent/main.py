@@ -1,18 +1,16 @@
 
 from cooking_agent.speech.tts_engine import SarvamTTSEngine
 
-
 tts = SarvamTTSEngine()
 
-text = "आलू अच्छी तरह धो लें और छील लें।"
+text = "कांदे बारीक चिरून घ्या. कढईत तेल गरम करा. मसाले घाला आणि व्यवस्थित ढवळा."
 
 audio_file = tts.generate_audio(
     text=text,
-    language="hi-IN",
-    speaker="kavya_hi_conversational",
-    output_path="output/hindi_step.wav"
+    language="mr-IN",
+    speaker="ishita_mr_conversational",
+    output_path="output/marathi_step.wav"
 )
 
-print("Text:", text)
-print("Audio generated successfully!")
+print("Marathi audio generated successfully!")
 print("Audio file:", audio_file)
