@@ -7,7 +7,10 @@ authors = [
     { name = "Anvi Jain", email = "anviazjain10@gmail.com" }
 ]
 requires-python = ">=3.8"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.0.1",
+    "sarvamai>=0.1.49",
+]
 
 [project.scripts]
 cooking-agent = "cooking_agent:main"

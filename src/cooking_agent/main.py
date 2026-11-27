@@ -1,10 +1,8 @@
 
 from cooking_agent.recipe.recipe_manager import RecipeManager
-from cooking_agent.controller.state_manager import RecipeStateManager
-from cooking_agent.controller.navigation_controller import NavigationController
+from cooking_agent.translation.translator import RecipeTranslator
 
 
-# Recipe data
 recipe = {
     "name": "Paneer Butter Masala",
     "language": "hi-IN",
@@ -18,44 +16,25 @@ recipe = {
 }
 
 
-# Initialize components
+# Load the original recipe
 recipe_manager = RecipeManager(recipe)
 
-state_manager = RecipeStateManager(
-    total_steps=recipe_manager.get_total_steps(),
-    language="hi-IN"
+# Initialize translator
+translator = RecipeTranslator()
+
+# Translate the recipe into Marathi
+translated_steps = translator.translate_steps(
+    steps=recipe_manager.get_all_steps(),
+    source_language="hi-IN",
+    target_language="mr-IN"
 )
 
-navigation = NavigationController(
-    recipe_manager,
-    state_manager
-)
+
+print("\nOriginal Recipe:")
+for i, step in enumerate(recipe_manager.get_all_steps(), start=1):
+    print(f"Step {i}: {step}")
 
 
-# Test navigation commands
-print("\n--- START RECIPE ---")
-print(navigation.start_recipe())
-
-print("\n--- NEXT STEP ---")
-print(navigation.next_step())
-
-print("\n--- NEXT 2 STEPS ---")
-print(navigation.next_step(2))
-
-print("\n--- REPEAT CURRENT STEP ---")
-print(navigation.repeat_step())
-
-print("\n--- PREVIOUS STEP ---")
-print(navigation.previous_step())
-
-print("\n--- PAUSE RECIPE ---")
-print(navigation.pause_recipe())
-
-print("\n--- RESUME RECIPE ---")
-print(navigation.resume_recipe())
-
-print("\n--- MOVE TO FINAL STEP ---")
-print(navigation.next_step(10))
-
-print("\n--- COMPLETE RECIPE ---")
-print(navigation.next_step())
+print("\nMarathi Translation:")
+for i, step in enumerate(translated_steps, start=1):
+    print(f"Step {i}: {step}")
