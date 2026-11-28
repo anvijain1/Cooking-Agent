@@ -54,6 +54,11 @@ class NavigationController:
         target = max(1, current - count)
 
         self.state_manager.set_current_step(target)
+
+        # Reopen the recipe if it was completed.
+        if self.state_manager.status == "completed":
+            self.state_manager.status = "playing"
+
         return self._get_step_response()
 
     def repeat_step(self):

@@ -38,10 +38,12 @@ def main():
         # This isolates navigation integration from STT.
         test_commands = [
             "Next step",
-            "Pause",
-            "Resume",
-            "Repeat"
-        ]
+            "Previous step",
+            "Next 2 steps",
+            "Next step",
+            "Previous step",
+            "Unknown command"
+]
 
         for command in test_commands:
 
