@@ -1,20 +1,33 @@
 
-from cooking_agent.speech.stt_engine import SarvamSTTEngine
+from cooking_agent.controller.voice_command_handler import (
+    VoiceCommandHandler
+)
 
 
 def main():
-    stt = SarvamSTTEngine()
+    handler = VoiceCommandHandler()
 
-    print("\nTranscribing Marathi audio...")
+    test_commands = [
+        "Pause",
+        "Resume",
+        "Repeat",
+        "Next step",
+        "Next 2 steps",
+        "Go back two steps",
+        "अगला कदम",
+        "दो कदम आगे",
+        "पुढची पायरी",
+        "दोन पायऱ्या पुढे जा",
+        "थांबा",
+        "पुन्हा सांगा",
+        "random sentence"
+    ]
 
-    result = stt.transcribe_audio(
-        audio_path="output/marathi_step.wav",
-        language="mr-IN"
-    )
+    for command in test_commands:
+        result = handler.parse_command(command)
 
-    print("\nTranscription result:")
-    print("Text:", result["transcript"])
-    print("Detected language:", result["language"])
+        print(f"\nInput: {command}")
+        print(f"Parsed: {result}")
 
 
 if __name__ == "__main__":
